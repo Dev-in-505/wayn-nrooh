@@ -7,21 +7,23 @@
     font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
   }
-
   body {
     overflow-x: hidden;
   }
 }
 
 .glass-panel {
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
-.card-hover {
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+.luxury-card {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.32s ease;
 }
 
-.card-hover:hover {
-  transform: translateY(-4px);
+.luxury-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 24px 60px rgba(10, 18, 30, 0.14);
 }
