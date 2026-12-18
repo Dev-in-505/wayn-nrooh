@@ -9,7 +9,7 @@ binding = "ASSETS"
 not_found_handling = "single-page-application"
 
 # قاعدة بيانات Cloudflare D1 (استبدل database_id بالمعرف الحقيقي من حسابك)
-[[d1_databases]]
+[[f2b81617-579e-45aa-9ecd-c9a686613067]]
 binding = "DB"
 database_name = "wayn-nrooh-db"
 database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
