@@ -1,18 +1,13 @@
 {
-  "name": "wayn-nrooh-platform",
+  "name": "saudi-teacher-portfolio",
   "private": true,
-  "version": "1.0.0-beta.1",
+  "version": "1.0.0",
   "type": "module",
-  "description": "منصة وين نروح؟ | WAYN NROOH — اكتشاف الفعاليات والأماكن في المنطقة الشرقية (افتتاح تجريبي)",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "worker:dev": "wrangler dev",
-    "worker:deploy": "wrangler deploy",
-    "d1:migrate:local": "wrangler d1 execute wayn-nrooh-db --local --file=./database/schema.sql",
-    "d1:migrate:remote": "wrangler d1 execute wayn-nrooh-db --remote --file=./database/schema.sql",
-    "d1:seed:local": "wrangler d1 execute wayn-nrooh-db --local --file=./database/seed.sql"
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
