@@ -1,0 +1,29 @@
+name = "wayn-nrooh"
+main = "worker/index.js"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+# قاعدة بيانات Cloudflare D1 (استبدل database_id بالمعرف الحقيقي من حسابك)
+[[d1_databases]]
+binding = "DB"
+database_name = "wayn-nrooh-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+# حاوية Cloudflare R2 للصور والملفات (اختياري لكن موصى به)
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "wayn-nrooh-media"
+
+[vars]
+ENVIRONMENT = "beta"
+ALLOWED_REGION = "Eastern Province, Saudi Arabia"
+APP_NAME = "وين نروح؟ | WAYN NROOH"
+
+# لتخزين الأسرار بأمان لا تكتبها هنا، استخدم:
+# npx wrangler secret put ADMIN_JWT_SECRET
+# npx wrangler secret put TURNSTILE_SECRET_KEY
