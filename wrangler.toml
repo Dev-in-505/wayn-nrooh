@@ -1,4 +1,4 @@
-name = "teacher-portfolio"
+name = "wayn-nrooh"
 main = "worker/index.ts"
 compatibility_date = "2026-01-01"
 compatibility_flags = ["nodejs_compat"]
@@ -10,17 +10,9 @@ not_found_handling = "single-page-application"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "teacher-portfolio-db"
-database_id = "REPLACE_WITH_D1_ID"
-
-[[r2_buckets]]
-binding = "FILES"
-bucket_name = "teacher-portfolio-files"
+database_name = "wayn-nrooh-db"
+database_id = "f2b81617-579e-45aa-9ecd-c9a686613067"
 
 [vars]
 SITE_NAME = "الملف المهني للمعلم"
 COUNTRY = "Saudi Arabia"
-
-# الأسرار تُضاف في Cloudflare Dashboard -> Settings -> Variables and Secrets:
-# ADMIN_PASSWORD_HASH (أو ADMIN_PASSWORD في بيئة الاختبار)
-# SESSION_SECRET
