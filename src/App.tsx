@@ -5,7 +5,7 @@ import {
   Printer, Search, ShieldCheck, Sparkles, Sun, Upload, User, X
 } from 'lucide-react';
 import type {
-  ContactMessage, CourseItem, EvidenceItem, NewsItem, PlanItem,
+  AchievementItem, ContactMessage, CourseItem, EvidenceItem, NewsItem, PlanItem,
   PortfolioSectionItem, RouteId, SiteData
 } from './types';
 
@@ -570,7 +570,7 @@ export default function App() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {data.portfolioSections.map((sec) => (
+              {data.portfolioSections.map((sec: PortfolioSectionItem) => (
                 <div key={sec.key} className="print-section bg-white dark:bg-[#0D1B2A] p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
                   <h2 className="font-bold text-base text-[#0D1B2A] dark:text-[#E5C158]">{sec.title}</h2>
                   <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">{sec.summary}</p>
