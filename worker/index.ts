@@ -1,7 +1,6 @@
 interface Env {
   ASSETS: Fetcher;
   DB: D1Database;
-  FILES: R2Bucket;
   SESSION_SECRET?: string;
   ADMIN_PASSWORD?: string;
   ADMIN_PASSWORD_HASH?: string;
@@ -134,7 +133,6 @@ export default {
       return json({ ok: true, id }, 201);
     }
 
-    // حماية جميع مسارات الإدارة والرفع
     if (url.pathname.startsWith('/api/admin/')) {
       const authenticated = await verifyToken(getCookie(request, COOKIE_NAME), secret);
       if (!authenticated) return json({ error: 'غير مصرح بالدخول.' }, 401);
@@ -162,40 +160,13 @@ export default {
       }
 
       if (url.pathname === '/api/admin/upload' && request.method === 'POST') {
-        const form = await request.formData();
-        const file = form.get('file');
-        const title = String(form.get('title') || 'مستند مهني').slice(0, 140);
-        const sectionKey = String(form.get('sectionKey') || 'general').slice(0, 60);
-        if (!(file instanceof File)) return json({ error: 'لم يتم إرفاق ملف.' }, 400);
-        if (file.size > 15 * 1024 * 1024) return json({ error: 'الحد الأقصى للملف 15MB.' }, 400);
-        const allowed = new Set(['application/pdf', 'image/jpeg', 'image/png', 'image/webp']);
-        if (!allowed.has(file.type)) return json({ error: 'صيغة الملف غير مدعومة.' }, 400);
-
-        const ext = file.type === 'application/pdf' ? 'pdf' : file.type.split('/')[1];
-        const key = `uploads/${Date.now()}-${crypto.randomUUID()}.${ext}`;
-        await env.FILES.put(key, await file.arrayBuffer(), { httpMetadata: { contentType: file.type } });
-
-        const id = crypto.randomUUID();
-        await env.DB.prepare(
-          'INSERT INTO media_files (id, r2_key, title, section_key, mime_type, size_bytes, is_public) VALUES (?, ?, ?, ?, ?, ?, 1)'
-        ).bind(id, key, title, sectionKey, file.type, file.size).run();
-
-        return json({ ok: true, id, key, url: `/api/files/${encodeURIComponent(key)}` }, 201);
+        return json(
+          {
+            error: 'الرفع المباشر معطّل في النسخة المجانية. ارفع الملف على Google Drive أو OneDrive والصق الرابط في لوحة التحكم.',
+          },
+          501
+        );
       }
-    }
-
-    if (url.pathname.startsWith('/api/files/') && request.method === 'GET') {
-      const key = decodeURIComponent(url.pathname.replace('/api/files/', ''));
-      if (!key.startsWith('uploads/') || key.includes('..')) return json({ error: 'مسار غير صالح.' }, 400);
-      const obj = await env.FILES.get(key);
-      if (!obj) return new Response('Not Found', { status: 404 });
-      return new Response(obj.body, {
-        headers: {
-          'Content-Type': obj.httpMetadata?.contentType || 'application/octet-stream',
-          'Cache-Control': 'public, max-age=86400',
-          'X-Content-Type-Options': 'nosniff',
-        },
-      });
     }
 
     return env.ASSETS.fetch(request);
